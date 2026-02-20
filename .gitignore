@@ -1,0 +1,20 @@
+# Entorno local (NUNCA subir credenciales)
+.env
+
+# Logs
+storage/logs/*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverrideIcon
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Dependencias (si se añaden en el futuro)
+vendor/
+node_modules/

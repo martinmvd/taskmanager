@@ -1,0 +1,225 @@
+/* ============================================================
+   TaskManager — Tareas (kanban, detalle, actividad)
+   ============================================================ */
+
+/* ---- Kanban board ---- */
+.kanban-board {
+    display: flex;
+    gap: var(--space-md);
+    overflow-x: auto;
+    padding-bottom: var(--space-md);
+    align-items: flex-start;
+}
+
+.kanban-column {
+    flex: 0 0 260px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 160px);
+}
+
+.kanban-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.kanban-count {
+    background: var(--color-border);
+    color: var(--color-muted);
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.kanban-cards {
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.kanban-empty { color: var(--color-muted); font-size: 0.8125rem; text-align: center; padding: var(--space-md) 0; }
+
+.kanban-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .15s, transform .1s;
+    position: relative;
+    overflow: hidden;
+}
+.kanban-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+.kanban-card-priority {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+}
+.kanban-card-priority.badge--priority.badge--low      { background: var(--color-low); }
+.kanban-card-priority.badge--priority.badge--medium   { background: var(--color-medium); }
+.kanban-card-priority.badge--priority.badge--high     { background: var(--color-high); }
+.kanban-card-priority.badge--priority.badge--critical { background: var(--color-critical); }
+
+.kanban-card-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
+    line-height: 1.4;
+}
+.kanban-card-title:hover { color: var(--color-primary); }
+
+.kanban-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+}
+.kanban-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+.kanban-card-due { font-size: 0.75rem; color: var(--color-text-light); margin-top: var(--space-xs); }
+
+/* ---- Task meta badges ---- */
+.task-meta-badges {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+/* ---- Detail layout ---- */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+.detail-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+.detail-section h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.task-description { color: var(--color-text); white-space: pre-wrap; line-height: 1.7; }
+
+/* ---- Estado (botones de transición) ---- */
+.status-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.btn--status {
+    padding: 0.4rem 0.875rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: filter .15s;
+}
+.btn--status:hover { filter: brightness(.9); }
+.btn--in_progress,  .btn--in-progress { background: #dbeafe; color: #1d4ed8; }
+.btn--in_review,    .btn--in-review   { background: #fef3c7; color: #92400e; }
+.btn--completed  { background: #dcfce7; color: #166534; }
+.btn--cancelled  { background: #fee2e2; color: #991b1b; }
+.btn--pending    { background: #f3f4f6; color: var(--color-muted); }
+
+/* ---- Sidebar ---- */
+.detail-sidebar { position: sticky; top: calc(56px + var(--space-md)); }
+.sidebar-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+}
+.sidebar-card h4 { font-size: 0.9375rem; font-weight: 600; margin-bottom: var(--space-md); }
+
+.task-info-list { display: flex; flex-direction: column; gap: var(--space-xs); }
+.task-info-list dt { font-size: 0.75rem; font-weight: 600; color: var(--color-text-light); text-transform: uppercase; letter-spacing: .5px; margin-top: var(--space-sm); }
+.task-info-list dd { font-size: 0.875rem; }
+
+/* ---- Actividad ---- */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+.activity-entry {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-border);
+    background: var(--color-bg);
+}
+.activity-entry--comment { border-left-color: var(--color-primary); }
+.activity-entry--status_change { border-left-color: var(--color-success); }
+.activity-entry--assignment_change { border-left-color: var(--color-warning); }
+.activity-entry--time_start { border-left-color: var(--color-info); }
+.activity-entry--time_stop  { border-left-color: var(--color-info); }
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-xs);
+}
+.activity-type {
+    background: var(--color-border);
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    color: var(--color-muted);
+}
+.activity-meta time { margin-left: auto; color: var(--color-text-light); }
+.activity-content { font-size: 0.875rem; color: var(--color-text); line-height: 1.6; }
+
+/* ---- Formulario comentario ---- */
+.comment-form { display: flex; flex-direction: column; gap: var(--space-sm); }
+.comment-form .form-actions { justify-content: space-between; align-items: center; }
+.char-count { font-size: 0.75rem; color: var(--color-muted); }
+
+/* Responsive detail */
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+    .detail-sidebar { position: static; }
+    .kanban-board { flex-direction: column; }
+    .kanban-column { flex: none; width: 100%; max-height: none; }
+}

@@ -1,0 +1,7 @@
+/* ============================================================
+   TaskManager — Panel de administración
+   ============================================================ */
+
+.admin-table { font-size: 0.875rem; }
+
+.admin-table td:last-child { text-align: right; }

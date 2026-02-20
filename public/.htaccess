@@ -1,0 +1,36 @@
+# ============================================================
+# TaskManager - Configuración Apache
+# ============================================================
+
+Options -Indexes -MultiViews
+
+# ---- Headers de seguridad ----
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always unset X-Powered-By
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+</IfModule>
+
+# ---- Caché de assets estáticos ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# ---- Rewrite: todo a index.php excepto assets reales ----
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Dejar pasar archivos y directorios que existen físicamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Todo lo demás va a index.php
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

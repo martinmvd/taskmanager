@@ -1,0 +1,30 @@
+/* ============================================================
+   TaskManager — Estilos de autenticación
+   ============================================================ */
+
+.auth-body {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-2xl) var(--space-xl);
+}
+
+.auth-header { text-align: center; margin-bottom: var(--space-xl); }
+.auth-logo { font-size: 2rem; color: var(--color-primary); letter-spacing: -0.5px; }
+.auth-subtitle { color: var(--color-text-light); font-size: 0.875rem; margin-top: var(--space-xs); }
+
+.auth-form .btn--block { margin-top: var(--space-sm); padding: 0.7rem; font-size: 1rem; }
