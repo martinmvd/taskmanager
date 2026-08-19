@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Core;
+namespace App\Core {
 
 /**
  * Motor de plantillas PHP con escape automático de variables.
@@ -51,8 +51,13 @@ final class View
     }
 }
 
+} // namespace App\Core
+
+namespace {
+
 // ============================================================
-// Helper global de escape XSS (disponible en todas las vistas)
+// Helpers globales (disponibles sin cualificar en todas las vistas,
+// que se incluyen sin declaración de namespace propia)
 // ============================================================
 if (!function_exists('e')) {
     function e(mixed $value): string
@@ -91,3 +96,5 @@ if (!function_exists('formatSeconds')) {
         return sprintf('%dm %02ds', $m, $s);
     }
 }
+
+} // namespace global

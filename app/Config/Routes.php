@@ -15,6 +15,7 @@ use App\Controllers\TaskController;
 use App\Controllers\TimerController;
 use App\Controllers\ActivityController;
 use App\Controllers\AdminController;
+use App\Controllers\GreetingController;
 
 return [
     // Autenticación (sin restricción de rol)
@@ -52,4 +53,12 @@ return [
     'admin.user.edit'     => [AdminController::class,     'editForm',     'admin'],
     'admin.user.update'   => [AdminController::class,     'update',       'admin'],
     'admin.user.toggle'   => [AdminController::class,     'toggle',       'admin'],
+
+    // Plataforma de saludos (público, sin sesión requerida)
+    'saludos'                 => [GreetingController::class, 'wizard',          'public'],
+    'saludos.lookup'          => [GreetingController::class, 'lookupMember',    'public'],
+    'saludos.submit'          => [GreetingController::class, 'submit',          'public'],
+    'saludos.pago'            => [GreetingController::class, 'payment',         'public'],
+    'saludos.pago.confirmar'  => [GreetingController::class, 'confirmPayment',  'public'],
+    'saludos.confirmacion'    => [GreetingController::class, 'confirmation',    'public'],
 ];

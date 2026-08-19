@@ -40,10 +40,11 @@ final class Router
 
         // Control de acceso
         match ($requiredRole) {
-            'guest' => $this->handleGuestRoute(),
-            'admin' => Auth::requireAdmin(),
-            'any'   => Auth::requireAuth(),
-            default => null,
+            'guest'  => $this->handleGuestRoute(),
+            'admin'  => Auth::requireAdmin(),
+            'any'    => Auth::requireAuth(),
+            'public' => null, // acceso libre, sin sesión requerida
+            default  => null,
         };
 
         // Instanciar controlador y ejecutar método

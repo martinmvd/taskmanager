@@ -4,6 +4,10 @@
 # Logs
 storage/logs/*.log
 
+# Archivos subidos por usuarios (saludos)
+public/uploads/greetings/**
+!public/uploads/greetings/.gitkeep
+
 # macOS
 .DS_Store
 .AppleDouble
